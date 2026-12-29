@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aisamaque Filho · Kit NFC</title>
+<link rel="icon" href="slides/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+<style>*{margin:0}body>main>section{font:32px/1.2 sans-serif}h1{font-size:96px;font-weight:600}h2{font-size:64px;font-weight:600}h3{font-size:44px;font-weight:600}p,li,h1,h2,h3,td,th{overflow-wrap:break-word;text-wrap:pretty}</style>
+<style>:root{--escuro:#0B0A09;--claro:#F4F1EA;--ouro:#C9A24A;--ouro2:#E8CB85;--suave:#B9B2A6;--suave-claro:#57524A}
+section{padding:128px;box-sizing:border-box;color:#17150F;font-family:'Inter',Arial,sans-serif;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Cdefs%3E%3ClinearGradient id='o' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23d9b25c'/%3E%3Cstop offset='.5' stop-color='%239c7a2c'/%3E%3Cstop offset='1' stop-color='%23c9a24a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M80 36 H1840 L1884 80 V1000 L1840 1044 H80 L36 1000 V80 Z' fill='none' stroke='%231b1813' stroke-width='3'/%3E%3Cpath d='M88 50 H1832 L1870 88 V992 L1832 1030 H88 L50 992 V88 Z' fill='none' stroke='url%28%23o%29' stroke-width='1.6'/%3E%3Cpath d='M960 24 L972 36 L960 48 L948 36 Z M960 1032 L972 1044 L960 1056 L948 1044 Z M36 528 L48 540 L36 552 L24 540 Z M1884 528 L1896 540 L1884 552 L1872 540 Z' fill='%231b1813'/%3E%3Cpath d='M960 31 L965 36 L960 41 L955 36 Z M960 1039 L965 1044 L960 1049 L955 1044 Z' fill='%23d9b25c'/%3E%3C/svg%3E") center/100% 100% no-repeat,repeating-linear-gradient(90deg,rgba(120,100,70,.045) 0 1px,transparent 1px 22px),linear-gradient(170deg,#FCF8F1 0%,#F5EEE2 60%,#EEE4D3 100%)}
+section.clara{background:var(--claro);color:#17150F}
+h1,h2,h3{font-family:'Montserrat',Arial,sans-serif;margin:0;letter-spacing:-.02em}
+h1{font-size:88px;line-height:1.02;font-weight:800}
+h2{font-size:64px;line-height:1.05;font-weight:800}
+h3{font-size:32px;line-height:1.15;font-weight:700}
+p{margin:0}
+.olho{font-family:'Montserrat',Arial,sans-serif;font-size:24px;font-weight:600;color:var(--ouro2);margin-bottom:28px}
+.clara .olho{color:#8A6A22}
+.texto{font-size:32px;line-height:1.45;color:var(--suave)}
+.clara .texto{color:var(--suave-claro)}
+.peq{font-size:24px;line-height:1.45;color:var(--suave)}
+.duas{display:flex;gap:72px;align-items:center;height:100%}
+.duas .col{flex:1;display:flex;flex-direction:column}
+.lista{display:flex;flex-direction:column;gap:28px;margin-top:48px}
+.item{display:flex;gap:24px;align-items:flex-start}
+.item .n{flex:none;width:56px;height:56px;border-radius:16px;border:2px solid #3A3226;font-family:'Montserrat',Arial,sans-serif;font-weight:700;font-size:24px;color:var(--ouro2);display:flex;align-items:center;justify-content:center}
+.item h3{font-size:32px;margin-bottom:6px}
+.rot{font-family:'Montserrat',Arial,sans-serif;font-size:24px;font-weight:600;color:var(--claro);margin-top:12px}
+.rot span{color:var(--suave);font-weight:500;font-family:'Inter',Arial,sans-serif}
+.fich{display:flex;gap:0;margin-top:48px;border-top:2px solid #2A2724}
+.fich div{flex:1;padding:24px 24px 0 0}
+.fich .k{font-size:24px;color:#8A8378}
+.fich .v{font-family:'Montserrat',Arial,sans-serif;font-size:32px;font-weight:700;color:var(--claro);margin-top:6px}
+.tab{width:100%;border-collapse:collapse;margin-top:48px}
+.tab th{text-align:left;font-family:'Montserrat',Arial,sans-serif;font-size:24px;font-weight:600;color:#8A6A22;padding:0 0 16px;border-bottom:2px solid #D8D0C0}
+.tab td{font-size:32px;padding:22px 0;border-bottom:2px solid #E2DACB;color:#17150F}
+.tab td.p{text-align:right;font-family:'Montserrat',Arial,sans-serif;font-weight:700;white-space:nowrap}
+.tab tr.total td{border-bottom:none;font-weight:700;color:#17150F}
+.tab tr.total td.p{color:#8A6A22;font-size:44px}
+.tab th.p{text-align:right}
+.capa-img,.kit img,.solo{display:block}
+.entra{animation:sobe .7s cubic-bezier(.2,.8,.2,1) both}
+.entra2{animation:sobe .7s .15s cubic-bezier(.2,.8,.2,1) both}
+.entra3{animation:sobe .7s .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sobe{from{opacity:0;transform:translateY(24px)}}
+
+/* ===== padrão da placa: creme, moldura fina chanfrada, dourado só nos detalhes ===== */
+.olho{color:#8A6A22;display:flex;align-items:center;gap:16px}
+.olho::before{content:"";width:11px;height:11px;transform:rotate(45deg);background:linear-gradient(160deg,#E8CB85,#9C7A2C);flex:none}
+.texto,.peq{color:#57524A}
+.item .n{border-color:#CDBF9F;color:#8A6A22;background:#FBF6EC}
+.rot{color:#17150F}.rot span{color:#6A645A}
+.fich{border-top-color:#D8D0C0}.fich .k{color:#8A8378}.fich .v{color:#17150F}
+.filete{display:flex;align-items:center;gap:14px;margin:34px 0 30px}
+.filete i{display:block;width:80px;height:2px;background:linear-gradient(90deg,transparent,#C9A24A)}
+.filete i+b+i{background:linear-gradient(90deg,#C9A24A,transparent)}
+.filete b{display:block;width:12px;height:12px;transform:rotate(45deg);background:#1B1813;box-shadow:0 0 0 3px #F6EFE3,0 0 0 4.5px #C9A24A}
+/* vitrine: a foto da peça numa moldura escura igual à da placa */
+.vit{--ch:30px;display:inline-block;align-self:flex-start;width:fit-content;padding:2.5px;background:#1B1813;clip-path:polygon(var(--ch) 0,calc(100% - var(--ch)) 0,100% var(--ch),100% calc(100% - var(--ch)),calc(100% - var(--ch)) 100%,var(--ch) 100%,0 calc(100% - var(--ch)),0 var(--ch));filter:drop-shadow(0 18px 30px rgba(60,45,20,.18))}
+.vit>span{--ch:28px;display:block;padding:7px;background:#F7F0E3;clip-path:inherit}
+.vit>span>span{--ch:24px;display:block;padding:1.6px;background:linear-gradient(160deg,#E8CB85,#9C7A2C 50%,#D4AD55);clip-path:inherit}
+.vit img{--ch:23px;display:block;background:#0B0A09;clip-path:polygon(var(--ch) 0,calc(100% - var(--ch)) 0,100% var(--ch),100% calc(100% - var(--ch)),calc(100% - var(--ch)) 100%,var(--ch) 100%,0 calc(100% - var(--ch)),0 var(--ch));margin:0!important}
+.vit.p{--ch:18px}.vit.p>span{--ch:17px}.vit.p>span>span{--ch:14px}.vit.p img{--ch:13px}
+/* pacotes */
+.pacotes{display:flex;gap:40px;margin-top:56px;align-items:stretch}
+.pac{flex:1;position:relative;padding:72px 44px 36px;background:#FBF7EF;border:2px solid #D8CDB6;clip-path:polygon(22px 0,calc(100% - 22px) 0,100% 22px,100% calc(100% - 22px),calc(100% - 22px) 100%,22px 100%,0 calc(100% - 22px),0 22px)}
+.pac.top{background:#1B1813;color:#F4F1EA;border:none;box-shadow:inset 0 0 0 10px #1B1813,inset 0 0 0 11.5px #C9A24A}
+.pn{font-family:'Montserrat',Arial,sans-serif;font-size:30px;font-weight:700;margin:0}
+.pv{font-family:'Montserrat',Arial,sans-serif;font-size:92px;font-weight:800;line-height:1;margin:18px 0 6px;color:#17150F}
+.pv small{font-size:34px;font-weight:700;margin-right:8px;vertical-align:42px}
+.pac.top .pv{color:#E8CB85}
+.pd{font-size:22px;color:#8A8378;margin:0 0 26px}
+.pac.top .pd{color:#B9B2A6}
+.pac ul{list-style:none;padding:22px 0 0;margin:0;border-top:1.5px solid #E2DACB}
+.pac.top ul{border-top-color:#3A3226}
+.pac li{font-size:25px;line-height:1.35;padding:7px 0 7px 30px;position:relative;color:#3E3A33}
+.pac.top li{color:#E9E3D7}
+.pac li::before{content:"";position:absolute;left:4px;top:19px;width:9px;height:9px;transform:rotate(45deg);background:#C9A24A}
+.selo-rec{position:absolute;top:11px;left:50%;transform:translateX(-50%);white-space:nowrap;margin:0;font-family:'Montserrat',Arial,sans-serif;font-size:18px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#1B1813;background:linear-gradient(160deg,#E8CB85,#C9A24A);padding:8px 16px}
+.avulso{font-size:22px;color:#6A645A;margin:30px 0 0;text-align:center}
+</style>
+<style>
+html,body{height:100%;background:#17150f;overflow:hidden}
+main{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+main>section{position:absolute!important;inset:0;width:1920px!important;height:1080px!important;overflow:hidden!important;box-sizing:border-box!important;isolation:isolate;display:none!important}
+main>section.on{display:block!important}
+main>section:not(.on) *{animation:none!important}
+nav{position:fixed;left:0;right:0;bottom:14px;display:flex;justify-content:center;align-items:center;gap:14px;font:600 14px/1 Montserrat,sans-serif;color:#f6efe3;z-index:9;user-select:none}
+nav button{all:unset;cursor:pointer;width:40px;height:40px;display:grid;place-items:center;border:1px solid #c9a24a;color:#c9a24a;border-radius:50%;background:#17150fcc}
+nav button:hover{background:#c9a24a;color:#17150f}
+nav a{color:#c9a24a;text-decoration:none;margin-left:10px;letter-spacing:.06em}#gire{display:none;position:fixed;top:18px;left:0;right:0;text-align:center;font:500 13px Montserrat,sans-serif;color:#c9a24a;letter-spacing:.06em}@media (orientation:portrait) and (max-width:700px){#gire{display:block}}nav span{min-width:56px;text-align:center;letter-spacing:.08em}
+</style>
+</head>
+<body>
+<main>
+<section id="capa" data-transition="fade">
+<div class="duas" style="gap:64px">
+<div class="col" style="flex:none;width:660px">
+<p class="olho">Proposta para a Aisamaque Filho Barber Shop</p>
+<h1>Um toque no balcão resolve tudo.</h1>
+<div class="filete"><i></i><b></b><i></i></div>
+<p class="texto" style="font-size:30px">Plaquinha iluminada com NFC, cartões em 3D, porta-cartões e chaveiro. Quatro peças no mesmo padrão.</p>
+</div>
+<span class="vit entra"><span><span><img src="slides/cena-kit2.jpg" alt="O kit no balcão: plaquinha iluminada creme com moldura preta e dourada, porta-cartões grafite com cartões creme, cartões soltos e chaveiro" style="width:900px;height:620px;object-fit:cover;object-position:46% 50%"></span></span></span>
+</div>
+
+</section>
+
+<section id="kit" data-transition="fade">
+<div style="display:flex;gap:56px;height:100%">
+<div style="display:flex;flex-direction:column;width:560px;flex:none">
+<p class="olho">Quatro peças, uma identidade</p>
+<h2>O kit completo</h2>
+<span class="vit p"><span><span><img class="entra" src="slides/placa2.png" alt="Plaquinha iluminada com moldura art déco" style="width:400px;height:500px;object-fit:cover;margin-top:24px"></span></span></span>
+<p class="rot" style="margin-top:16px">Plaquinha iluminada <span>· NFC + QR</span></p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:36px">
+<div class="entra2"><span class="vit p"><span><span><img src="slides/cartoes-n.png" alt="Cartões impressos em 3D: frente, verso normal e verso fidelidade" style="width:1020px;height:256px;object-fit:cover"></span></span></span><p class="rot">Cartões em 3D <span>· normal e fidelidade</span></p></div>
+<div class="entra3" style="display:flex;gap:40px">
+<div><span class="vit p"><span><span><img src="slides/porta-n.png" alt="Porta-cartões com uma pilha de cartões" style="width:420px;height:300px;object-fit:cover"></span></span></span><p class="rot">Porta-cartões <span>· ~15 cartões</span></p></div>
+<div><span class="vit p"><span><span><img src="slides/chaveiro-n.png" alt="Chaveiro art déco com NFC" style="width:420px;height:300px;object-fit:cover"></span></span></span><p class="rot">Chaveiro <span>· com NFC</span></p></div>
+</div>
+</div>
+</div>
+
+</section>
+
+<section id="placa" data-transition="fade">
+<div style="display:flex;gap:64px;height:100%">
+<div style="flex:1;display:flex;flex-direction:column">
+<p class="olho">Plaquinha iluminada</p>
+<h2>Encostou o celular, abriu.</h2>
+<p class="peq" style="margin-top:20px">O topo da página é a própria plaquinha, no mesmo padrão dos cartões.</p>
+<div class="lista">
+<div class="item"><div class="n">1</div><div><h3>Avaliar no Google</h3><p class="peq">Vai direto para a tela das estrelas da barbearia.</p></div></div>
+<div class="item"><div class="n">2</div><div><h3>Wi-Fi</h3><p class="peq">Rede, senha para copiar e QR que conecta pela câmera.</p></div></div>
+<div class="item"><div class="n">3</div><div><h3>Pix</h3><p class="peq">Chave, copia e cola e QR com o valor que o cliente digitar.</p></div></div>
+</div>
+<div class="fich">
+<div><p class="k">Luz</p><p class="v">Fixa, 3000 K</p></div>
+<div><p class="k">Energia</p><p class="v">USB-C</p></div>
+<div><p class="k">Sem app</p><p class="v">NFC + QR</p></div>
+</div>
+</div>
+<div style="display:flex;gap:20px;align-items:center;flex:none">
+<img class="entra" src="slides/tela-inicio3.png" alt="Tela inicial da página no celular com os botões Avaliar no Google, Wi-Fi e Pagar com Pix" style="width:276px;height:598px;object-fit:cover;border-radius:36px;border:6px solid #1B1813;box-shadow:0 0 0 3px #F6EFE3,0 0 0 4.5px #C9A24A,0 24px 40px rgba(60,45,20,.2)">
+<img class="entra2" src="slides/tela-wifi3.png" alt="Tela do Wi-Fi com QR, nome da rede e senha para copiar" style="width:276px;height:598px;object-fit:cover;border-radius:36px;border:6px solid #1B1813;box-shadow:0 0 0 3px #F6EFE3,0 0 0 4.5px #C9A24A,0 24px 40px rgba(60,45,20,.2)">
+<img class="entra3" src="slides/tela-pix3.png" alt="Tela do Pix com valor de 35 reais, QR e copia e cola" style="width:276px;height:598px;object-fit:cover;border-radius:36px;border:6px solid #1B1813;box-shadow:0 0 0 3px #F6EFE3,0 0 0 4.5px #C9A24A,0 24px 40px rgba(60,45,20,.2)">
+</div>
+</div>
+
+</section>
+
+<section id="cartao" data-transition="fade">
+<p class="olho">Cartões impressos em 3D</p>
+<h2>Uma frente, dois versos.</h2>
+<span class="vit"><span><span><img class="entra" src="slides/cartoes-n.png" alt="Três cartões creme com moldura fina preta e filete dourado, como a placa: a frente com a logo, o verso do cartão normal com Agende seu horário, WhatsApp e Instagram, e o verso do cartão fidelidade com dez selos de tesoura" style="width:1600px;height:404px;object-fit:cover;margin:36px auto 0"></span></span></span>
+<div class="fich">
+<div><p class="k">Tamanho</p><p class="v">85 × 54 × 1,2 mm</p></div>
+<div><p class="k">Padrão</p><p class="v">Igual à placa</p></div>
+<div><p class="k">Cartão normal</p><p class="v">Agende · contatos</p></div>
+<div><p class="k">Fidelidade</p><p class="v">10 selos · 10º grátis</p></div>
+</div>
+
+</section>
+
+<section id="base" data-transition="fade">
+<div class="duas">
+<span class="vit"><span><span><img class="entra" src="slides/porta-n.png" alt="Porta-cartões grafite igual à base da placa, com filete dourado e monograma, segurando uma pilha de cartões de pé" style="width:740px;height:553px;object-fit:cover;flex:none"></span></span></span>
+<div class="col">
+<p class="olho">Porta-cartões</p>
+<h2>Os cartões ficam de pé no balcão.</h2>
+<p class="texto" style="margin-top:32px">A base da placa em miniatura, com o mesmo filete dourado e o monograma. Fica ao lado da plaquinha ou no espelho de cada cadeira, e o cliente pega um cartão na saída.</p>
+<div class="fich">
+<div><p class="k">Tamanho</p><p class="v">100 × 30 × 34 mm</p></div>
+<div><p class="k">Cabe</p><p class="v">~15 cartões</p></div>
+</div>
+</div>
+</div>
+
+</section>
+
+<section id="chaveiro" data-transition="fade">
+<div class="duas">
+<div class="col">
+<p class="olho">Chaveiro com NFC</p>
+<h2>A barbearia no bolso do cliente.</h2>
+<p class="texto" style="margin-top:32px">Uma plaquinha em miniatura: mesmo formato chanfrado, mesma moldura e mesmas cores. O chip vai escondido dentro. Encostou o celular, abre a mesma página da plaquinha.</p>
+<div class="fich">
+<div><p class="k">Tamanho</p><p class="v">36 × 56 × 4 mm</p></div>
+<div><p class="k">Chip</p><p class="v">NFC, sem bateria</p></div>
+</div>
+</div>
+<span class="vit"><span><span><img class="entra" src="slides/chaveiro-n.png" alt="Dois chaveiros creme com cantos chanfrados e moldura fina preta e dourada: um com o monograma A, tesoura e F e a palavra Barber, outro com Aproxime o celular" style="width:760px;height:526px;object-fit:cover;flex:none"></span></span></span>
+</div>
+
+</section>
+
+<section id="valores">
+<img src="slides/logo.png" alt="Logo Aisamaque Filho Barber Shop" style="position:absolute;right:128px;top:100px;width:280px;height:124px;object-fit:contain">
+<p class="olho">Investimento</p>
+<h2>Escolha o kit da barbearia.</h2>
+<div class="pacotes">
+<div class="pac">
+<p class="pn">Balcão</p>
+<p class="pv"><small>R$</small>379</p>
+<p class="pd">separado R$ 435</p>
+<ul><li>Plaquinha iluminada com NFC</li><li>Porta-cartões</li><li>50 cartões: 25 normais e 25 de fidelidade</li><li>Página com Google, Wi-Fi e Pix</li></ul>
+</div>
+<div class="pac top">
+<p class="selo-rec">Mais escolhido</p>
+<p class="pn">Barbearia completa</p>
+<p class="pv"><small>R$</small>649</p>
+<p class="pd">separado R$ 775</p>
+<ul><li>Tudo do kit Balcão</li><li>100 cartões: 50 normais e 50 de fidelidade</li><li>10 chaveiros com NFC para clientes fiéis</li><li>Ajustes de Wi-Fi e Pix sem custo</li></ul>
+</div>
+<div class="pac">
+<p class="pn">Reposição</p>
+<p class="pv"><small>R$</small>129</p>
+<p class="pd">quando os cartões acabarem</p>
+<ul><li>50 cartões, normais ou de fidelidade</li><li>Chaveiro extra R$ 19 a unidade</li><li>Entrega em até 3 dias</li></ul>
+</div>
+</div>
+<p class="avulso">Avulso: plaquinha R$ 247 · 50 cartões normais R$ 149 · 50 cartões fidelidade R$ 149 · porta-cartões R$ 39 · chaveiro R$ 24</p>
+
+</section>
+
+</main>
+<p id="gire">Gire o celular para ver maior ⟲</p>
+<nav><button id="a" aria-label="Slide anterior">&#8249;</button><span id="n"></span><button id="p" aria-label="Próximo slide">&#8250;</button><button id="f" aria-label="Tela cheia">&#x26F6;</button><a href="plaquinha/">Página da plaquinha ›</a></nav>
+<script>
+const m=document.querySelector('main'),s=[...m.children],n=document.getElementById('n');let i=0;
+function fit(){const k=Math.min(innerWidth/1920,(innerHeight-60)/1080);m.style.transform='scale('+k+') translate(-50%,calc(-50% - '+(30/k)+'px))';}
+function go(j){i=Math.max(0,Math.min(s.length-1,j));s.forEach((e,x)=>e.classList.toggle('on',x===i));n.textContent=(i+1)+' / '+s.length;history.replaceState(null,'','#'+(i+1));}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))go(i+1);if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);if(e.key==='Home')go(0);if(e.key==='End')go(s.length-1);});
+document.getElementById('a').onclick=()=>go(i-1);document.getElementById('p').onclick=()=>go(i+1);
+document.getElementById('f').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+m.addEventListener('click',e=>go(e.clientX>innerWidth/2?i+1:i-1));
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)go(d<0?i+1:i-1);x0=null;});
+addEventListener('hashchange',()=>go((parseInt(location.hash.slice(1))||1)-1));
+fit();go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
