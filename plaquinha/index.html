@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aisamaque Filho · Plaquinha NFC iluminada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="js/qrcode.min.js"></script>
+<style>
+:root{
+  --preto:#0b0a09; --carvao:#fbf7ef; --linha:#ddd2bd;
+  --osso:#17150f; --cinza:#57524a; --cinza2:#8a8378; --creme:#f6efe3;
+  --ouro:#c9a24a; --ouro-claro:#e8cb85;
+  --luz:255,214,160;            /* branco quente fixo, 3000 K */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:repeating-linear-gradient(90deg,rgba(120,100,70,.04) 0 1px,transparent 1px 22px),linear-gradient(175deg,#fcf8f1 0%,#f5eee2 55%,#eee4d3 100%);color:var(--osso);font-family:Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden}
+.mono{font-family:"JetBrains Mono",monospace}
+.wrap{width:min(1120px,92vw);margin:0 auto}
+.rot{font:500 12px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#8a6a22}
+h1,h2{font-weight:700;letter-spacing:-.02em;line-height:1.05}
+h1{font-size:clamp(38px,5.6vw,72px)}
+h2{font-size:clamp(28px,3.6vw,44px)}
+p.lead{color:var(--cinza);font-size:clamp(15px,1.3vw,18px);line-height:1.6;max-width:44ch}
+
+/* ---------------- HERO ---------------- */
+.hero{min-height:100svh;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:4vw;padding:56px 0 40px}
+.hero .txt{display:flex;flex-direction:column;gap:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;gap:8px;border:1px solid var(--linha);border-radius:999px;padding:8px 14px;font-size:13px;color:var(--osso);background:#fbf7ef}
+.chip svg{width:16px;height:16px;color:#a8822f}
+
+.vitrine{--ch:26px;padding:2.5px;background:#1b1813;clip-path:polygon(var(--ch) 0,calc(100% - var(--ch)) 0,100% var(--ch),100% calc(100% - var(--ch)),calc(100% - var(--ch)) 100%,var(--ch) 100%,0 calc(100% - var(--ch)),0 var(--ch));filter:drop-shadow(0 24px 40px rgba(60,45,20,.22))}
+.vitrine>.v2{--ch:24px;padding:8px;background:#f7f0e3;clip-path:inherit}
+.vitrine>.v2>.v3{--ch:20px;padding:1.6px;background:linear-gradient(160deg,#e8cb85,#9c7a2c 50%,#d4ad55);clip-path:inherit}
+.cena{--ch:19px;position:relative;height:min(78svh,720px);display:grid;place-items:end center;perspective:1400px;overflow:hidden;background:radial-gradient(80% 70% at 50% 45%,#1d1a16,#0b0a09 75%);clip-path:polygon(var(--ch) 0,calc(100% - var(--ch)) 0,100% var(--ch),100% calc(100% - var(--ch)),calc(100% - var(--ch)) 100%,var(--ch) 100%,0 calc(100% - var(--ch)),0 var(--ch))}
+.cena::before{ /* bancada */
+  content:"";position:absolute;left:-10%;right:-10%;bottom:0;height:34%;
+  background:linear-gradient(180deg,#1b1814 0%,#0f0d0b 100%);
+  border-top:1px solid #2b2620;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);
+}
+.cena::after{ /* poça de luz na bancada */
+  content:"";position:absolute;left:50%;bottom:9%;width:78%;height:22%;transform:translateX(-50%);
+  background:radial-gradient(50% 50% at 50% 40%,rgba(var(--luz),.30),rgba(var(--luz),.08) 55%,transparent 75%);
+  filter:blur(6px);pointer-events:none;
+}
+.halo{position:absolute;left:50%;bottom:22%;width:70%;height:78%;transform:translateX(-50%);
+  background:radial-gradient(45% 50% at 50% 55%,rgba(var(--luz),.22),transparent 70%);filter:blur(30px);pointer-events:none}
+
+.produto{position:relative;z-index:2;margin-bottom:13%;transform-style:preserve-3d;transform:rotateX(4deg) rotateY(var(--ry,-14deg));transition:transform .6s cubic-bezier(.2,.8,.2,1);
+  --esc:min(3.05px,0.42svh)} /* 1 mm = --esc */
+.placa-luz{position:relative;width:calc(103.8*var(--esc));margin:0 auto;transform:translateZ(1px);filter:drop-shadow(0 0 calc(1.5*var(--esc)) rgba(var(--luz),.95)) drop-shadow(0 0 calc(10*var(--esc)) rgba(var(--luz),.55)) drop-shadow(0 0 calc(30*var(--esc)) rgba(var(--luz),.3))}
+.placa{--ch:calc(9*var(--esc));position:relative;width:calc(103.8*var(--esc));height:calc(166*var(--esc));margin:0 auto;clip-path:polygon(var(--ch) 0,calc(100% - var(--ch)) 0,100% var(--ch),100% calc(100% - var(--ch)),calc(100% - var(--ch)) 100%,var(--ch) 100%,0 calc(100% - var(--ch)),0 var(--ch));
+  background:linear-gradient(180deg,#f6efe3 0%,#fbf6ee 40%,#fffaf2 85%,#fff 100%);
+}
+.placa::before{ /* riscas de giz bem leves na luz */
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,rgba(120,100,70,.05) 0 1px,transparent 1px calc(2.4*var(--esc)));pointer-events:none}
+.placa .moldura{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.placa::after{ /* reflexo */
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 26%,rgba(255,255,255,0) 70%,rgba(255,255,255,.18) 100%)}
+
+/* adesivo */
+.adesivo{position:absolute;inset:calc(12*var(--esc)) calc(11*var(--esc)) calc(12.5*var(--esc));display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;color:#17150f}
+.adesivo .logo{width:100%;mix-blend-mode:multiply;margin-top:calc(2*var(--esc))}
+.filete{width:62%;height:calc(.5*var(--esc));background:linear-gradient(90deg,transparent,var(--ouro),transparent);margin:calc(1*var(--esc)) 0}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:calc(2*var(--esc))}
+.tres div{display:flex;flex-direction:column;align-items:center;gap:calc(1.6*var(--esc));font-weight:600;font-size:calc(4*var(--esc));letter-spacing:.04em;text-transform:uppercase}
+.tres .bola{width:calc(13*var(--esc));height:calc(13*var(--esc));border-radius:50%;background:#14120e;color:var(--ouro-claro);display:grid;place-items:center;box-shadow:0 0 0 calc(.6*var(--esc)) #f7f0e3,0 0 0 calc(1.1*var(--esc)) #b38f3e}
+.tres svg{width:58%;height:58%}
+.nfc{margin-top:calc(2*var(--esc));justify-content:center;display:flex;align-items:center;gap:calc(4*var(--esc));width:100%}
+.nfc .qrbox{width:calc(38*var(--esc));flex:none;background:#fff;padding:calc(1.4*var(--esc));border-radius:calc(2*var(--esc));box-shadow:0 0 0 calc(.4*var(--esc)) #d9d2c5}
+.nfc .qrbox svg{display:block;width:100%;height:auto}
+.nfc .tx{text-align:left;display:flex;flex-direction:column;gap:calc(1.4*var(--esc))}
+.nfc .tx svg{width:calc(10*var(--esc));height:calc(10*var(--esc));color:#14120e}
+.nfc .tx b{font-size:calc(5*var(--esc));line-height:1.1;letter-spacing:.01em}
+.nfc .tx span{font-size:calc(3.4*var(--esc));color:#5b564d;letter-spacing:.06em;text-transform:uppercase}
+.assina{font:500 calc(2.8*var(--esc)) "JetBrains Mono",monospace;letter-spacing:.2em;color:#8a8478;text-transform:uppercase}
+
+/* base */
+.base{position:relative;width:calc(120*var(--esc));height:calc(26*var(--esc));margin:calc(-6*var(--esc)) auto 0;border-radius:calc(20*var(--esc)) calc(20*var(--esc)) calc(8*var(--esc)) calc(8*var(--esc)) / calc(10*var(--esc)) calc(10*var(--esc)) calc(6*var(--esc)) calc(6*var(--esc));
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px calc(2.2*var(--esc))),linear-gradient(180deg,#34312d 0%,#1d1b19 38%,#121110 100%);
+  box-shadow:0 calc(10*var(--esc)) calc(18*var(--esc)) rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.12);transform:translateZ(2px)}
+.base::after{content:"";position:absolute;left:calc(5*var(--esc));right:calc(5*var(--esc));top:calc(7.5*var(--esc));bottom:calc(3*var(--esc));border:calc(.45*var(--esc)) solid #b8933f;border-radius:calc(14*var(--esc)) calc(14*var(--esc)) calc(4*var(--esc)) calc(4*var(--esc)) / calc(6*var(--esc)) calc(6*var(--esc)) calc(3*var(--esc)) calc(3*var(--esc));box-shadow:inset 0 0 0 calc(.9*var(--esc)) transparent,inset 0 0 0 calc(1.2*var(--esc)) rgba(184,147,63,.55);pointer-events:none}
+.base::before{ /* fenda de luz fixa */
+  content:"";position:absolute;left:20%;right:20%;top:calc(3.2*var(--esc));height:calc(1.6*var(--esc));border-radius:9px;
+  background:rgba(var(--luz),1);box-shadow:0 0 calc(4*var(--esc)) rgba(var(--luz),.9),0 0 calc(12*var(--esc)) rgba(var(--luz),.5)}
+.base .marca{position:absolute;left:50%;bottom:calc(5.6*var(--esc));transform:translateX(-50%);width:calc(14*var(--esc));aspect-ratio:300/250;background:linear-gradient(160deg,#f6e2a8,#d4ad55 40%,#9c7a2c 75%,#e0c070);-webkit-mask:url(img/monograma.png) center/contain no-repeat;mask:url(img/monograma.png) center/contain no-repeat}
+
+.legendas{position:absolute;z-index:3;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:22px;flex-wrap:wrap;font:500 11px "JetBrains Mono",monospace;color:#8a8378;letter-spacing:.1em;text-transform:uppercase}
+.legendas span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--ouro);margin-right:8px;vertical-align:2px}
+.legenda{position:absolute;z-index:3;font:500 11px "JetBrains Mono",monospace;color:var(--cinza);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.legenda i{display:block;width:34px;height:1px;background:var(--cinza2)}
+.lg1{right:2%;top:16%}.lg2{left:0;top:46%}.lg3{right:4%;bottom:18%}
+
+/* ---------------- SEÇÕES ---------------- */
+section.bloco{padding:110px 0;border-top:1px solid #ddd2bd}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.passos{list-style:none;display:flex;flex-direction:column;gap:18px;margin-top:28px;counter-reset:p}
+.passos li{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;counter-increment:p}
+.passos li::before{content:"0" counter(p);font:500 13px "JetBrains Mono",monospace;color:#8a6a22;background:#fbf7ef;border:1px solid #cdbf9f;border-radius:10px;height:36px;display:grid;place-items:center}
+.passos b{display:block;font-size:16px;margin-bottom:4px}
+.passos span{color:var(--cinza);font-size:14.5px;line-height:1.55}
+
+.celular{width:330px;height:676px;margin:0 auto;border-radius:52px;background:#050505;padding:52px 12px 14px;position:relative;
+  box-shadow:0 0 0 6px #1b1813,0 0 0 9px #f6efe3,0 0 0 10.5px #c9a24a,0 40px 70px rgba(60,45,20,.28)}
+.celular::before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:28px;border-radius:20px;background:#000;z-index:2}
+.celular iframe{width:100%;height:100%;border:0;border-radius:4px 4px 38px 38px;background:var(--preto)}
+.abas{display:flex;gap:8px;justify-content:center;margin-top:18px}
+.abas button{all:unset;cursor:pointer;font-size:13px;border:1px solid var(--linha);border-radius:999px;padding:8px 14px;color:var(--cinza)}
+.abas button[aria-pressed=true]{color:#fbf7ef;background:#1b1813;border-color:#1b1813}
+.abas button:focus-visible{outline:2px solid var(--ouro);outline-offset:3px}
+
+/* kit */
+.kit{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px}
+.peca{--ch:18px;margin:0;background:#fbf7ef;padding:26px 26px 24px;clip-path:polygon(var(--ch) 0,calc(100% - var(--ch)) 0,100% var(--ch),100% calc(100% - var(--ch)),calc(100% - var(--ch)) 100%,var(--ch) 100%,0 calc(100% - var(--ch)),0 var(--ch));box-shadow:inset 0 0 0 1.5px #d8cdb6;display:flex;flex-direction:column;gap:18px}
+.peca.larga{grid-column:1/-1}
+.peca .foto{--ch:14px;display:flex;justify-content:center;align-items:center;gap:3%;min-height:240px;padding:22px;background:radial-gradient(80% 90% at 50% 40%,#1d1a16,#0b0a09 80%);clip-path:polygon(var(--ch) 0,calc(100% - var(--ch)) 0,100% var(--ch),100% calc(100% - var(--ch)),calc(100% - var(--ch)) 100%,var(--ch) 100%,0 calc(100% - var(--ch)),0 var(--ch));box-shadow:inset 0 0 0 2px #1b1813}
+.peca .foto img{display:block;max-width:100%;max-height:230px;object-fit:contain;mix-blend-mode:screen}
+.peca.larga .foto img{width:46%;max-height:none}
+.peca figcaption b{display:block;font-size:17px;margin-bottom:6px}
+.peca figcaption span{color:var(--cinza);font-size:14.5px;line-height:1.55}
+
+/* ficha */
+.ficha{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.item{--ch:14px;background:var(--carvao);padding:22px;clip-path:polygon(var(--ch) 0,calc(100% - var(--ch)) 0,100% var(--ch),100% calc(100% - var(--ch)),calc(100% - var(--ch)) 100%,var(--ch) 100%,0 calc(100% - var(--ch)),0 var(--ch));box-shadow:inset 0 0 0 1.5px #d8cdb6}
+.item h3{font-size:16px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.item h3 .ok{font:500 11px "JetBrains Mono",monospace;color:#fbf7ef;background:#1b1813;border-radius:6px;padding:3px 7px}
+.item h3 .ok.meio{background:#c9a24a;color:#1b1813}
+.item p{color:var(--cinza);font-size:14px;line-height:1.6}
+.specs{margin-top:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--linha);border:1px solid var(--linha);border-radius:18px;overflow:hidden}
+.specs div{background:#fbf7ef;padding:18px}
+.specs dt{font:500 11px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--cinza2);margin-bottom:6px}
+.specs dd{font-size:15px;font-weight:600}
+footer{padding:50px 0 70px;color:var(--cinza2);font-size:13px;border-top:1px solid #ddd2bd}
+
+@media (max-width:900px){
+  .kit{grid-template-columns:1fr}
+  .hero{grid-template-columns:minmax(0,1fr);padding-top:40px;min-height:auto}
+  .hero>*,.duas>*,.kit>*{min-width:0}
+  .produto{--esc:min(3.05px,0.42svh,0.66vw);margin-bottom:96px}
+  .legendas{gap:6px 16px;font-size:10px}
+  .kit,.duas{grid-template-columns:minmax(0,1fr)}
+  .cena{height:600px}
+  .duas{grid-template-columns:1fr}
+  .ficha{grid-template-columns:1fr}
+  .specs{grid-template-columns:1fr 1fr}
+  .legenda{display:none}
+}
+@media (max-width:420px){ .celular{transform:scale(.9);transform-origin:top center;margin-bottom:-60px} }
+@media (prefers-reduced-motion:reduce){ .produto{transition:none} }
+</style>
+</head>
+<body>
+
+<header class="wrap hero">
+  <div class="txt">
+    <span class="rot">Aisamaque Filho Barber Shop · proposta</span>
+    <h1>Um toque.<br>Três coisas resolvidas.</h1>
+    <p class="lead">Uma plaquinha iluminada no balcão com a logo da barbearia. O cliente encosta o celular (ou aponta a câmera) e abre uma página com avaliação no Google, Wi-Fi e Pix.</p>
+    <div class="chips">
+      <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>Avaliar no Google</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 9a14 14 0 0119 0M5.5 12.5a9.5 9.5 0 0113 0M8.6 15.9a5 5 0 016.8 0"/></svg>Wi-Fi</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l3.3 3.3-2.2 2.2a1.6 1.6 0 01-2.2 0L8.7 5.9zM5.9 8.7l2.2 2.2a1.6 1.6 0 010 2.2l-2.2 2.2L2.6 12zm12.2 0L21.4 12l-3.3 3.3-2.2-2.2a1.6 1.6 0 010-2.2zM12 15.4a1.6 1.6 0 011.1.5l2.2 2.2L12 21.4l-3.3-3.3 2.2-2.2a1.6 1.6 0 011.1-.5z"/></svg>Pix</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Luz fixa</span>
+    </div>
+  </div>
+
+  <div class="vitrine"><div class="v2"><div class="v3"><div class="cena" id="cena">
+    <div class="halo"></div>
+    <div class="produto" id="produto">
+      <div class="placa-luz"><div class="placa">
+        <svg class="moldura" viewBox="0 0 103.8 166" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="mo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9b25c"/><stop offset=".5" stop-color="#9c7a2c"/><stop offset="1" stop-color="#c9a24a"/></linearGradient></defs>
+          <path d="M10.5 4 H93.3 L99.8 10.5 V155.5 L93.3 162 H10.5 L4 155.5 V10.5 Z" fill="none" stroke="#1b1813" stroke-width=".9"/>
+          <path d="M11.4 6.2 H92.4 L97.6 11.4 V154.6 L92.4 159.8 H11.4 L6.2 154.6 V11.4 Z" fill="none" stroke="url(#mo)" stroke-width=".45"/>
+          <path d="M51.9 1.9 l2.1 2.1 -2.1 2.1 -2.1 -2.1Z M51.9 159.9 l2.1 2.1 -2.1 2.1 -2.1 -2.1Z M4 83 l2.1 -2.1 2.1 2.1 -2.1 2.1Z M99.8 83 l2.1 -2.1 -2.1 -2.1 -2.1 2.1Z" fill="#1b1813" transform="translate(0 0)"/>
+          <path d="M51.9 2.9 l1.1 1.1 -1.1 1.1 -1.1 -1.1Z M51.9 160.9 l1.1 1.1 -1.1 1.1 -1.1 -1.1Z" fill="#d9b25c"/>
+        </svg>
+        <div class="adesivo">
+          <img class="logo" src="img/logo-branco.png" alt="Logo Aisamaque Filho Barber Shop">
+          <div class="filete"></div>
+          <div class="tres">
+            <div><span class="bola"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg></span>Avalie</div>
+            <div><span class="bola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2.5 9a14 14 0 0119 0M5.5 12.5a9.5 9.5 0 0113 0M8.6 15.9a5 5 0 016.8 0"/><circle cx="12" cy="19.2" r="1.4" fill="currentColor" stroke="none"/></svg></span>Wi-Fi</div>
+            <div><span class="bola"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l3.3 3.3-2.2 2.2a1.6 1.6 0 01-2.2 0L8.7 5.9zM5.9 8.7l2.2 2.2a1.6 1.6 0 010 2.2l-2.2 2.2L2.6 12zm12.2 0L21.4 12l-3.3 3.3-2.2-2.2a1.6 1.6 0 010-2.2zM12 15.4a1.6 1.6 0 011.1.5l2.2 2.2L12 21.4l-3.3-3.3 2.2-2.2a1.6 1.6 0 011.1-.5z"/></svg></span>Pix</div>
+          </div>
+          <div class="nfc">
+            <div class="qrbox" data-qr></div>
+            <div class="tx">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M20.5 8.5a6 6 0 010 7M22.8 6.5a9 9 0 010 11"/></svg>
+              <b>Aproxime<br>o celular</b>
+              <span>ou escaneie</span>
+            </div>
+          </div>
+          <div class="assina">obrigado pela visita</div>
+        </div>
+      </div></div>
+      <div class="base"><span class="marca"></span></div>
+    </div>
+    <div class="legendas"><span>NFC + QR atrás do adesivo</span><span>Placa translúcida acesa</span><span>Luz fixa 3000 K</span></div>
+  </div></div></div></div>
+</header>
+
+<section class="bloco">
+  <div class="wrap duas">
+    <div>
+      <span class="rot">O que o cliente vê</span>
+      <h2 style="margin-top:14px">Abre na hora, sem baixar app.</h2>
+      <p class="lead" style="margin-top:16px">O chip NFC guarda um link só, então ele abre esta página. Dela o cliente escolhe o que precisa. A página ao lado já funciona: toque nos botões.</p>
+      <ol class="passos">
+        <li><div><b>Encosta o celular na plaquinha</b><span>iPhone e Android abrem o link sozinhos. Quem não tem NFC usa o QR.</span></div></li>
+        <li><div><b>Avalia no Google com um toque</b><span>Vai direto para a tela de nota da barbearia no Google Maps.</span></div></li>
+        <li><div><b>Pega o Wi-Fi</b><span>Nome da rede e senha para copiar, com QR de Wi-Fi para a câmera conectar.</span></div></li>
+        <li><div><b>Paga com Pix</b><span>Chave, Pix copia e cola e QR gerados na hora, com o valor que o cliente digitar.</span></div></li>
+      </ol>
+    </div>
+    <div>
+      <div class="celular"><iframe id="tela" src="cartao.html" title="Página que abre ao encostar o celular"></iframe></div>
+      <div class="abas" role="group" aria-label="Ver tela">
+        <button aria-pressed="true" data-t="">Início</button>
+        <button aria-pressed="false" data-t="wifi">Wi-Fi</button>
+        <button aria-pressed="false" data-t="pix">Pix</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco">
+  <div class="wrap">
+    <span class="rot">O kit completo</span>
+    <h2 style="margin-top:14px">Quatro peças no mesmo padrão.</h2>
+    <p class="lead" style="margin-top:16px">A plaquinha é a peça principal. Os cartões, o porta-cartões e o chaveiro seguem a mesma moldura, as mesmas cores e o mesmo monograma.</p>
+    <div class="kit">
+      <figure class="peca larga"><div class="foto"><img src="img/cena/normal.png" alt="Verso do cartão normal: agende seu horário, WhatsApp e Instagram"><img src="img/cena/fidelidade.png" alt="Verso do cartão fidelidade com 10 selos, o décimo grátis"></div>
+        <figcaption><b>Cartões impressos em 3D</b><span>85 × 54 × 1,2 mm · uma frente com a logo e dois versos: o normal, com agenda e contatos, e o de fidelidade, com 10 selos e o 10º corte grátis.</span></figcaption></figure>
+      <figure class="peca"><div class="foto"><img src="img/cena/porta.png" alt="Porta-cartões grafite com filete dourado e cartões de pé"></div>
+        <figcaption><b>Porta-cartões</b><span>100 × 30 × 34 mm · a base da plaquinha em miniatura. Cabe uns 15 cartões em pé no balcão.</span></figcaption></figure>
+      <figure class="peca"><div class="foto"><img src="img/cena/chaveiro.png" alt="Chaveiro creme chanfrado com o monograma dourado"></div>
+        <figcaption><b>Chaveiro com NFC</b><span>36 × 56 × 4 mm · o chip vai escondido dentro. Encostou o celular, abre a mesma página da plaquinha.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="bloco">
+  <div class="wrap">
+    <span class="rot">Como funciona de verdade</span>
+    <h2 style="margin-top:14px">O que cada função faz.</h2>
+    <div class="ficha">
+      <div class="item"><h3>Avaliação <span class="ok">direto</span></h3><p>Link oficial de avaliação do Google para o perfil da barbearia. Abre a tela das estrelas já pronta.</p></div>
+      <div class="item"><h3>Wi-Fi <span class="ok meio">pela página</span></h3><p>Um chip NFC só abre um link <em>ou</em> conecta no Wi-Fi, não as duas coisas. Por isso a página mostra rede, senha para copiar e o QR de Wi-Fi, que a câmera do iPhone e do Android conecta com um toque.</p></div>
+      <div class="item"><h3>Pagamento <span class="ok meio">Pix</span></h3><p>Pix com chave, copia e cola e QR, sem taxa. Encostar o <em>cartão de crédito</em> para pagar exige maquininha ou o recurso de aproximação no celular do barbeiro; a plaquinha não cobra cartão.</p></div>
+    </div>
+    <dl class="specs">
+      <div><dt>Placa</dt><dd>100 × 156 × 6 mm · PETG translúcido</dd></div>
+      <div><dt>Base</dt><dd>120 × 40 × 26 mm · grafite fosco</dd></div>
+      <div><dt>Luz</dt><dd>Fixa, branco quente 3000 K</dd></div>
+      <div><dt>Energia</dt><dd>Fita LED 5 V no USB-C, sem placa</dd></div>
+      <div><dt>Chip</dt><dd>NTAG215 atrás do adesivo</dd></div>
+      <div><dt>Adesivo</dt><dd>Vinil fosco laminado 80 × 118 mm</dd></div>
+      <div><dt>Leitura</dt><dd>NFC a ~3 cm · QR a ~40 cm</dd></div>
+      <div><dt>Troca de dados</dt><dd>Muda a página, o chip fica igual</dd></div>
+    </dl>
+  </div>
+</section>
+
+<footer class="wrap">Prévia · os dados de Wi-Fi, Pix e o link do Google são de exemplo até a barbearia passar os reais. O QR da plaquinha aponta provisoriamente para o Instagram da barbearia.</footer>
+
+<script>
+const LINK = 'https://instagram.com/aisamaque.filho_barber'; // trocar pelo endereço da página quando ela estiver no ar
+function qrSvg(t){const q=qrcode(0,'M');q.addData(t);q.make();const n=q.getModuleCount();let d='';
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x} ${y}h1v1h-1z`;
+  return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path d="${d}" fill="#111"/></svg>`;}
+document.querySelectorAll('[data-qr]').forEach(el=>el.innerHTML=qrSvg(LINK));
+
+/* inclinação leve acompanhando o mouse */
+const prod=document.getElementById('produto'), cena=document.getElementById('cena');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  cena.addEventListener('pointermove',e=>{const r=cena.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;prod.style.setProperty('--ry',(x*28-6).toFixed(1)+'deg');});
+  cena.addEventListener('pointerleave',()=>prod.style.setProperty('--ry','-14deg'));
+}
+
+/* abas do celular */
+const tela=document.getElementById('tela');
+document.querySelectorAll('.abas button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.abas button').forEach(o=>o.setAttribute('aria-pressed',o===b));
+  tela.src='cartao.html'+(b.dataset.t?'?abrir='+b.dataset.t:'');
+}));
+</script>
+</body>
+</html>

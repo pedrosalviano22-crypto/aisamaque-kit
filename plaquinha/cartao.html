@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aisamaque Filho Barber Shop</title>
+<meta name="theme-color" content="#0d0d0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="js/qrcode.min.js"></script>
+<script>
+/* ===== DADOS DA BARBEARIA: troque aqui antes de gravar o NFC ===== */
+window.CONFIG = {
+  demo: true,                       // true mostra o aviso "dados de exemplo"
+  nome: "Aisamaque Filho Barber Shop",
+  cidade: "ZONA RURAL",             // até 15 letras, vai no Pix
+  avaliacaoGoogle: "https://search.google.com/local/writereview?placeid=COLE_O_PLACE_ID_AQUI",
+  wifi: { rede: "AF_BARBER_CLIENTES", senha: "corte2026", tipo: "WPA" },
+  pix: { chave: "00000000000", recebedor: "AISAMAQUE FILHO" },
+  instagram: "aisamaque.filho_barber",
+  whatsapp: ""                      // só números com DDD, ex.: 5591999999999
+};
+</script>
+<style>
+:root{
+  --preto:#0d0d0c; --carvao:#171615; --linha:#2a2826;
+  --osso:#f4f1ea; --cinza:#a19c93;
+  --ouro:#c9a24a; --ouro-claro:#e4c57a;
+  --raio:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--preto);color:var(--osso);font-family:Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100svh;display:flex;justify-content:center}
+.app{width:100%;max-width:440px;padding:22px 18px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px}
+
+.demo{font-size:11px;letter-spacing:.04em;color:var(--ouro-claro);border:1px dashed #6b5a30;border-radius:10px;padding:8px 10px;text-align:center}
+
+.topo{background:#fff;border-radius:22px;padding:26px 20px 20px;text-align:center;position:relative;overflow:hidden}
+.topo img{width:86%;max-width:330px;display:block;margin:0 auto;mix-blend-mode:multiply}
+.topo p{color:#3b3833;font-size:13px;margin-top:12px;font-weight:500}
+.topo::after{content:"";position:absolute;left:18%;right:18%;bottom:0;height:3px;background:linear-gradient(90deg,transparent,var(--ouro),transparent)}
+
+.saud{font-size:15px;line-height:1.45;color:var(--cinza)}
+.saud b{color:var(--osso);font-weight:600}
+
+.acoes{display:flex;flex-direction:column;gap:12px}
+.acao{all:unset;cursor:pointer;display:grid;grid-template-columns:52px 1fr 20px;align-items:center;gap:14px;
+  background:var(--carvao);border:1px solid var(--linha);border-radius:var(--raio);padding:16px;transition:transform .15s,border-color .2s,background .2s}
+.acao:active{transform:scale(.98)}
+.acao:hover,.acao:focus-visible{border-color:var(--ouro);background:#1d1b19}
+.acao:focus-visible{outline:2px solid var(--ouro);outline-offset:3px}
+.ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:#24211d;color:var(--ouro-claro)}
+.ic svg{width:26px;height:26px}
+.acao h2{font-size:16px;font-weight:600;letter-spacing:.01em}
+.acao small{display:block;color:var(--cinza);font-size:12.5px;margin-top:3px}
+.seta{color:#5d5850}
+
+.rodape{display:flex;gap:10px;justify-content:center;margin-top:4px}
+.rodape a{color:var(--cinza);font-size:13px;text-decoration:none;border:1px solid var(--linha);border-radius:999px;padding:9px 14px;display:flex;gap:7px;align-items:center}
+.rodape a:hover{color:var(--osso);border-color:#4a4640}
+.rodape svg{width:16px;height:16px}
+
+/* gaveta */
+.fundo{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .25s;z-index:5}
+.gaveta{position:fixed;left:50%;bottom:0;width:100%;max-width:440px;transform:translate(-50%,105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);
+  background:#141312;border-top:1px solid var(--linha);border-radius:24px 24px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));z-index:6;max-height:92svh;overflow:auto}
+.aberta .fundo{opacity:1;pointer-events:auto}
+.aberta .gaveta{transform:translate(-50%,0)}
+.alca{width:42px;height:4px;border-radius:4px;background:#3a3733;margin:0 auto 16px}
+.gaveta h3{font-size:18px;font-weight:600;margin-bottom:4px}
+.gaveta .sub{color:var(--cinza);font-size:13px;margin-bottom:16px;line-height:1.45}
+.qr{background:#fff;border-radius:16px;padding:14px;width:210px;margin:0 auto 16px}
+.qr svg{display:block;width:100%;height:auto}
+.campo{display:flex;align-items:center;gap:10px;background:var(--carvao);border:1px solid var(--linha);border-radius:14px;padding:12px 12px 12px 14px;margin-bottom:10px}
+.campo span{flex:1;min-width:0}
+.campo label{display:block;font-size:11px;color:var(--cinza);letter-spacing:.06em;text-transform:uppercase}
+.campo b{display:block;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.copiar{all:unset;cursor:pointer;font-size:13px;font-weight:600;color:var(--preto);background:var(--ouro);border-radius:10px;padding:9px 12px;white-space:nowrap}
+.copiar:focus-visible{outline:2px solid var(--osso);outline-offset:2px}
+.copiar.ok{background:#8fbf7a}
+.valor{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.valor input{flex:1;font:600 16px Montserrat,sans-serif;color:var(--osso);background:var(--carvao);border:1px solid var(--linha);border-radius:14px;padding:13px 14px}
+.valor input:focus{outline:2px solid var(--ouro);border-color:transparent}
+.dica{font-size:12.5px;color:var(--cinza);line-height:1.5;margin-top:6px}
+.fechar{all:unset;cursor:pointer;display:block;text-align:center;width:100%;margin-top:14px;padding:13px 0;border-radius:14px;border:1px solid var(--linha);color:var(--cinza);font-size:14px}
+
+/* ===== identidade art déco (igual cartões, chaveiro e porta-cartões) ===== */
+:root{--g-ouro:linear-gradient(160deg,#f6e2a8 0%,#d4ad55 38%,#9c7a2c 72%,#e0c070 100%);--ch:14px}
+html,body{background:repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 1px,transparent 1px 11px),radial-gradient(120% 70% at 50% 0%,#1d1b18,var(--preto) 60%) fixed}
+.oct{clip-path:polygon(var(--ch) 0,calc(100% - var(--ch)) 0,100% var(--ch),100% calc(100% - var(--ch)),calc(100% - var(--ch)) 100%,var(--ch) 100%,0 calc(100% - var(--ch)),0 var(--ch))}
+.topo{--ch:18px;background:#f7f0e3;border-radius:0;padding:5px;box-shadow:0 0 40px rgba(255,214,160,.18)}
+.topo::after{display:none}
+.topo .dentro{--ch:14px;background:#1b1813;padding:1.4px;position:relative}
+.topo .miolo{--ch:13px;background:repeating-linear-gradient(90deg,rgba(120,100,70,.05) 0 1px,transparent 1px 10px),linear-gradient(170deg,#fcf8f1,#f3ebdd);padding:24px 22px 20px;position:relative}
+.topo .miolo::before{content:"";position:absolute;inset:4px;border:1px solid #c9a24a;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px)}
+.marca-ouro{width:82%;max-width:320px;display:block;margin:0 auto;mix-blend-mode:multiply}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px}
+.orn i{width:44px;height:1px;background:var(--g-ouro)}
+.orn b{width:7px;height:7px;transform:rotate(45deg);background:var(--g-ouro)}
+.topo p{color:#8a8478;font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;margin-top:12px;font-weight:600}
+.saud{text-align:center}
+.saud b{background:var(--g-ouro);-webkit-background-clip:text;background-clip:text;color:transparent}
+.acao{border-radius:4px;border:1px solid #3a3226;background:linear-gradient(180deg,#1b1916,#131210);position:relative}
+.acao::after{content:"";position:absolute;left:-4px;top:50%;width:7px;height:7px;transform:translateY(-50%) rotate(45deg);background:var(--g-ouro)}
+.acao:hover,.acao:focus-visible{border-color:#b8933f;background:linear-gradient(180deg,#221f1b,#161412)}
+.ic{--ch:12px;border-radius:0;background:var(--g-ouro);color:#17130c}
+.acao h2{font-weight:700}
+.rodape a{border-radius:4px;border-color:#3a3226}
+.gaveta{border-top:0;background:linear-gradient(#141312,#141312) padding-box,var(--g-ouro) border-box;border-top:1.5px solid transparent}
+.qr{border-radius:4px;box-shadow:0 0 0 1.5px #b8933f,0 0 0 5px #141312,0 0 0 6px rgba(184,147,63,.5)}
+.copiar{background:var(--g-ouro);border-radius:4px}
+.campo,.valor input,.fechar{border-radius:4px}
+@media (prefers-reduced-motion:reduce){.gaveta,.fundo,.acao{transition:none}}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="demo" id="demo" hidden>Prévia com dados de exemplo · troque Wi-Fi, Pix e link do Google antes de usar</div>
+
+  <header class="topo oct">
+    <div class="dentro oct">
+      <div class="miolo oct">
+      <img class="marca-ouro" src="img/logo-branco.png" alt="Aisamaque Filho Barber Shop">
+      <div class="orn" aria-hidden="true"><i></i><b></b><i></i></div>
+      <p>Obrigado pela visita</p>
+      </div>
+    </div>
+  </header>
+
+  <p class="saud">Tudo da barbearia num toque: <b>avalie</b>, <b>entre no Wi-Fi</b> e <b>pague com Pix</b>.</p>
+
+  <section class="acoes">
+    <a class="acao" id="bt-avaliar" target="_blank" rel="noopener">
+      <span class="ic oct"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg></span>
+      <span><h2>Avaliar no Google</h2><small>Sua nota ajuda a barbearia a crescer</small></span>
+      <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+    <button class="acao" data-gaveta="wifi">
+      <span class="ic oct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 9a14 14 0 0119 0M5.5 12.5a9.5 9.5 0 0113 0M8.6 15.9a5 5 0 016.8 0"/><circle cx="12" cy="19.2" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+      <span><h2>Wi-Fi da barbearia</h2><small id="wifi-sub">Rede e senha</small></span>
+      <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+    <button class="acao" data-gaveta="pix">
+      <span class="ic oct"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l3.3 3.3-2.2 2.2a1.6 1.6 0 01-2.2 0L8.7 5.9zM5.9 8.7l2.2 2.2a1.6 1.6 0 010 2.2l-2.2 2.2L2.6 12zm12.2 0L21.4 12l-3.3 3.3-2.2-2.2a1.6 1.6 0 010-2.2zM12 15.4a1.6 1.6 0 011.1.5l2.2 2.2L12 21.4l-3.3-3.3 2.2-2.2a1.6 1.6 0 011.1-.5z"/></svg></span>
+      <span><h2>Pagar com Pix</h2><small>Chave, copia e cola ou QR</small></span>
+      <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+  </section>
+
+  <nav class="rodape">
+    <a id="lk-insta" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg>Instagram</a>
+    <a id="lk-zap" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-3.8A8 8 0 1112 20a8 8 0 01-3.9-1z"/></svg>Agendar</a>
+  </nav>
+</main>
+
+<div class="fundo" id="fundo"></div>
+<div class="gaveta" id="gaveta" role="dialog" aria-modal="true" aria-labelledby="g-titulo">
+  <div class="alca"></div>
+  <div id="g-conteudo"></div>
+  <button class="fechar" id="fechar">Fechar</button>
+</div>
+
+<script>
+const C = window.CONFIG;
+const $ = s => document.querySelector(s);
+if (C.demo) $('#demo').hidden = false;
+$('#bt-avaliar').href = C.avaliacaoGoogle;
+$('#lk-insta').href = 'https://instagram.com/' + C.instagram;
+if (C.whatsapp) { const z = $('#lk-zap'); z.hidden = false; z.href = 'https://wa.me/' + C.whatsapp; }
+$('#wifi-sub').textContent = 'Rede ' + C.wifi.rede;
+
+/* ---------- QR em SVG ---------- */
+function qrSvg(texto){
+  const q = qrcode(0, 'M'); q.addData(texto); q.make();
+  const n = q.getModuleCount(); let d = '';
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += `M${x} ${y}h1v1h-1z`;
+  return `<svg viewBox="-1 -1 ${n+2} ${n+2}" shape-rendering="crispEdges"><path d="${d}" fill="#0d0d0c"/></svg>`;
+}
+
+/* ---------- Wi-Fi ---------- */
+const esc = s => s.replace(/([\\;,:"])/g, '\\$1');
+const wifiTexto = () => `WIFI:T:${C.wifi.tipo};S:${esc(C.wifi.rede)};P:${esc(C.wifi.senha)};;`;
+
+/* ---------- Pix (BR Code estático) ---------- */
+const tlv = (id, v) => id + String(v.length).padStart(2, '0') + v;
+function crc16(s){
+  let c = 0xFFFF;
+  for (let i = 0; i < s.length; i++){ c ^= s.charCodeAt(i) << 8;
+    for (let k = 0; k < 8; k++) c = (c & 0x8000) ? ((c << 1) ^ 0x1021) & 0xFFFF : (c << 1) & 0xFFFF; }
+  return c.toString(16).toUpperCase().padStart(4, '0');
+}
+const limpa = (s, n) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().slice(0, n);
+function pixTexto(valor){
+  let p = tlv('00','01') + tlv('26', tlv('00','br.gov.bcb.pix') + tlv('01', C.pix.chave))
+        + tlv('52','0000') + tlv('53','986');
+  if (valor > 0) p += tlv('54', valor.toFixed(2));
+  p += tlv('58','BR') + tlv('59', limpa(C.pix.recebedor, 25)) + tlv('60', limpa(C.cidade, 15))
+     + tlv('62', tlv('05','***')) + '6304';
+  return p + crc16(p);
+}
+
+/* ---------- gaveta ---------- */
+function copiar(bt, texto){
+  navigator.clipboard?.writeText(texto).catch(()=>{});
+  const t = bt.textContent; bt.textContent = 'Copiado'; bt.classList.add('ok');
+  setTimeout(() => { bt.textContent = t; bt.classList.remove('ok'); }, 1600);
+}
+const campo = (rot, val, id) => `<div class="campo"><span><label>${rot}</label><b>${val}</b></span><button class="copiar" data-copia="${id}">Copiar</button></div>`;
+
+const telas = {
+  wifi(){
+    return `<h3 id="g-titulo">Wi-Fi da barbearia</h3>
+      <p class="sub">Copie a senha e escolha a rede nas configurações do celular. Para outro celular, é só apontar a câmera para o QR.</p>
+      <div class="qr">${qrSvg(wifiTexto())}</div>
+      ${campo('Rede', C.wifi.rede, 'rede')}${campo('Senha', C.wifi.senha, 'senha')}`;
+  },
+  pix(){
+    return `<h3 id="g-titulo">Pagar com Pix</h3>
+      <p class="sub">Digite o valor (opcional) e pague pelo app do seu banco.</p>
+      <div class="valor"><input id="valor" inputmode="decimal" placeholder="Valor, ex.: 35,00" aria-label="Valor do Pix"></div>
+      <div class="qr" id="pix-qr"></div>
+      ${campo('Chave Pix', C.pix.chave, 'chave')}
+      <div class="campo"><span><label>Pix copia e cola</label><b id="pix-cc"></b></span><button class="copiar" data-copia="cc">Copiar</button></div>
+      <p class="dica">Recebedor: ${C.pix.recebedor}. Confira o nome no app antes de confirmar.</p>`;
+  }
+};
+const copias = {
+  rede: () => C.wifi.rede, senha: () => C.wifi.senha, chave: () => C.pix.chave,
+  cc: () => pixTexto(lerValor())
+};
+function lerValor(){ const v = parseFloat(($('#valor')?.value || '').replace(/\./g,'').replace(',', '.')); return isFinite(v) ? v : 0; }
+function atualizaPix(){ const t = pixTexto(lerValor()); $('#pix-qr').innerHTML = qrSvg(t); $('#pix-cc').textContent = t; }
+
+function abre(nome){
+  $('#g-conteudo').innerHTML = telas[nome]();
+  document.body.classList.add('aberta');
+  if (nome === 'pix'){ atualizaPix(); $('#valor').addEventListener('input', atualizaPix); }
+  $('#fechar').focus({preventScroll:true});
+}
+const fecha = () => document.body.classList.remove('aberta');
+document.querySelectorAll('[data-gaveta]').forEach(b => b.addEventListener('click', () => abre(b.dataset.gaveta)));
+$('#g-conteudo').addEventListener('click', e => { const b = e.target.closest('[data-copia]'); if (b) copiar(b, copias[b.dataset.copia]()); });
+$('#fundo').addEventListener('click', fecha); $('#fechar').addEventListener('click', fecha);
+addEventListener('keydown', e => { if (e.key === 'Escape') fecha(); });
+/* ?abrir=wifi ou ?abrir=pix abre direto (útil para a apresentação) */
+const ab = new URLSearchParams(location.search).get('abrir'); if (telas[ab]) abre(ab);
+</script>
+</body>
+</html>
